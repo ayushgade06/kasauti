@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# kasauti local data (never commit)
+/.data/
+/seed/
+/spike/results/
+/test-results/
+/playwright-report/

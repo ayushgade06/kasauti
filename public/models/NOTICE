@@ -1,0 +1,4 @@
+pose_landmarker_full.task and selfie_multiclass_256x256.tflite are Google MediaPipe models,
+distributed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+Source: https://storage.googleapis.com/mediapipe-models/ — see the MediaPipe model cards.
+The WASM runtime in /public/mediapipe/wasm comes from @mediapipe/tasks-vision (Apache-2.0).
