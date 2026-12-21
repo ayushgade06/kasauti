@@ -176,7 +176,7 @@ export default function ReportPage() {
       <main id="main" className="mx-auto max-w-6xl px-5 pt-16">
         <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-gold-deep">Fairness & Fidelity Report · live</p>
         <h1 className="mt-3 max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight">How faithful is AI try-on for Indian occasion wear — and for whom?</h1>
-        <p className="mt-5 max-w-2xl text-[var(--muted)]">Every number below is computed from stored assay results on a small, consenting panel. Small n is stated, not hidden. Thresholds version {THRESHOLDS.VERSION}.</p>
+        <p className="mt-5 max-w-2xl text-[var(--muted)]">Every number below is computed from stored assay results on a small panel (in this demo, licensed stock photos; skin tone marked * was estimated by the team). Small n is stated, not hidden. Thresholds version {THRESHOLDS.VERSION}.</p>
         <div className="mt-14">
           <Suspense fallback={<div className="skeleton h-40" />}><Body /></Suspense>
         </div>

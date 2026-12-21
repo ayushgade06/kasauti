@@ -16,6 +16,9 @@ export default async function PanelPage() {
         Consenting adults only. Skin tone is <strong className="text-[var(--fg)]">self-reported</strong> on the Monk Skin Tone scale; body shape is self-described.
         We never infer age, ethnicity or religion, and we store no face embeddings — only a few numbers per person, measured on this device.
       </p>
+      <p className="mt-3 max-w-2xl text-[13px] text-[var(--muted)]">
+        Hackathon demo panel: members marked “licensed stock photo” are Pexels images used under the Pexels licence, not volunteers who signed our form; their MST (marked *) was estimated by the team. Swap them for consenting volunteers before real use.
+      </p>
       <PanelManager panel={panel} isAdmin={actor.kind === "admin"} />
     </div>
   );

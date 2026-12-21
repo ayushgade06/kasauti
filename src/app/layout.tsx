@@ -9,7 +9,7 @@ const tiro = Tiro_Devanagari_Hindi({ variable: "--font-tiro", weight: "400", sub
 
 export const metadata: Metadata = {
   title: { default: "Kasauti — the touchstone for AI try-on", template: "%s · Kasauti" },
-  description: "AI try-on can lie. Kasauti tests every product on a diverse, consenting panel and only lets the faithful ones go live. Built on Clothsy AI.",
+  description: "AI try-on can lie. Kasauti tests every product on a diverse reference panel and only lets the faithful ones go live. Built on Clothsy AI.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
   openGraph: { title: "Kasauti — AI try-on can lie. We test it first.", description: "Try-on readiness and fairness certification for Indian occasion wear, built on Clothsy AI.", type: "website" },
 };

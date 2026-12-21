@@ -19,6 +19,7 @@ const Fields = z.object({
   brandTitle: z.string().trim().min(2).max(120),
   occasionTags: z.array(z.enum(OCCASIONS)).max(5),
   priceInr: z.coerce.number().int().min(0).max(10_000_000).optional(),
+  sourceUrl: z.url({ protocol: /^https$/ }).max(300).optional(),
 });
 
 const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
@@ -31,6 +32,7 @@ export const POST = handle(async (req: Request) => {
     name: form.get("name"), brandTitle: form.get("brandTitle"),
     occasionTags: String(form.get("occasionTags") ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     priceInr: form.get("priceInr") || undefined,
+    sourceUrl: form.get("sourceUrl") || undefined,
   });
   const img = await readImage(form.get("image"));
   const stored = await putBlob(img.bytes, img.contentType);
@@ -38,7 +40,7 @@ export const POST = handle(async (req: Request) => {
   const id = newId();
   const [row] = await db.insert(schema.products).values({
     id, slug: `${slugify(f.name)}-${id.slice(0, 4)}`, name: f.name, brandTitle: f.brandTitle, occasionTags: f.occasionTags,
-    priceInr: f.priceInr ?? null, imageUrl: stored.url, imageW: img.w, imageH: img.h,
+    priceInr: f.priceInr ?? null, sourceUrl: f.sourceUrl ?? null, imageUrl: stored.url, imageW: img.w, imageH: img.h,
   }).returning();
   return NextResponse.json({ product: productView(row) }, { status: 201 });
 });

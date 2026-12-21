@@ -93,7 +93,7 @@ export function AssayView({ assayId, initial, live = true, recorded = false, aut
               const m = r.panelMemberId ? alias.get(r.panelMemberId) : null;
               return (
                 <RenderTile key={r.id} renderId={r.id} initial={r} live={tileLive} recorded={recorded} autoCheck={autoCheck}
-                  label={m?.alias ?? "Panel"} sublabel={m ? `MST ${m.mst} (self-reported) · ${m.bodyDescriptor}` : undefined}
+                  label={m?.alias ?? "Panel"} sublabel={m ? `MST ${m.mst} (${m.mstSelfReported ? "self-reported" : "estimated"}) · ${m.bodyDescriptor}` : undefined}
                   alt={`${m?.alias ?? "Panel member"} wearing the piece, AI-generated try-on`} />
               );
             })}

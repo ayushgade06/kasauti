@@ -33,6 +33,7 @@ for (const m of JSON.parse(await readFile(path.join(dir, "panel.json"), "utf8"))
   f.set("adultConfirmed", "true");
   f.set("isReference", String(!!m.isReference));
   f.set("isJudgeSample", String(!!m.isJudgeSample));
+  if (m.sourceUrl) { f.set("sourceUrl", m.sourceUrl); f.set("mstSelfReported", "false"); }
   const { member } = await call("/api/panel", { method: "POST", body: f });
   console.log("panel", member.alias, member.id);
 }
@@ -43,6 +44,7 @@ for (const p of JSON.parse(await readFile(path.join(dir, "products.json"), "utf8
   f.set("brandTitle", p.brandTitle);
   f.set("occasionTags", (p.occasionTags ?? []).join(","));
   if (p.priceInr != null) f.set("priceInr", String(p.priceInr));
+  if (p.sourceUrl) f.set("sourceUrl", p.sourceUrl);
   const { product } = await call("/api/products", { method: "POST", body: f });
   if (p.card) await call(`/api/products/${product.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ card: p.card, cardConfirmed: true }) });
   console.log("product", product.slug);

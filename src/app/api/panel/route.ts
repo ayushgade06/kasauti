@@ -18,13 +18,15 @@ const Fields = z.object({
   adultConfirmed: z.literal("true"),
   isReference: z.enum(["true", "false"]).default("false"),
   isJudgeSample: z.enum(["true", "false"]).default("false"),
+  mstSelfReported: z.enum(["true", "false"]).default("true"),
+  sourceUrl: z.url({ protocol: /^https$/ }).max(300).optional(),
 });
 
 /** Add a consenting adult to the reference panel. Consent fields are mandatory (F6). Admin only. */
 export const POST = handle(async (req: Request) => {
   if (!(await isAdmin(req))) return fail(401, "UNAUTHORIZED", "Only the admin can change the reference panel.");
   const form = await req.formData();
-  const f = Fields.parse(Object.fromEntries(["alias", "mst", "bodyDescriptor", "consentRef", "consentSignedAt", "adultConfirmed", "isReference", "isJudgeSample"].map((k) => [k, form.get(k) ?? undefined])));
+  const f = Fields.parse(Object.fromEntries(["alias", "mst", "bodyDescriptor", "consentRef", "consentSignedAt", "adultConfirmed", "isReference", "isJudgeSample", "mstSelfReported", "sourceUrl"].map((k) => [k, form.get(k) ?? undefined])));
   const img = await readImage(form.get("photo"), { minSide: 768 });
   const stored = await putBlob(img.bytes, img.contentType);
   const db = await getDb();
@@ -34,6 +36,7 @@ export const POST = handle(async (req: Request) => {
     return tx.insert(schema.panelMembers).values({
       id, alias: f.alias, photoUrl: stored.url, mst: f.mst, bodyDescriptor: f.bodyDescriptor, consentRef: f.consentRef,
       consentSignedAt: f.consentSignedAt, isReference: f.isReference === "true", isJudgeSample: f.isJudgeSample === "true",
+      mstSelfReported: f.mstSelfReported === "true", sourceUrl: f.sourceUrl ?? null,
     }).returning();
   });
   return NextResponse.json({ member: panelView(row) }, { status: 201 });

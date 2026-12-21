@@ -6,7 +6,7 @@ const ROWS: [string, string, string][] = [
   ["Your try-on photo (shopper)", "Sent to Clothsy AI to make the try-on. Not stored by us — it lives only in your browser and in the request.", "Clothsy keeps an upload id for 24 h"],
   ["A few numbers from your photo", "Skin-tone angle, shoulder/waist/hip ratios and a 64 px grey head crop, measured on your device, used to check the result.", "Deleted with your session"],
   ["Your try-on result", "Stored so you can come back to it. Never shown to anyone else.", "7 days, then deleted automatically"],
-  ["Panel member photos", "Consenting adults who signed a written form. Shown under an alias only.", "Until consent is withdrawn — then deleted with every render of them"],
+  ["Panel member photos", "Consenting adults who signed a written form, shown under an alias only. The hackathon demo panel instead uses licensed Pexels stock photos, credited on each member.", "Until consent is withdrawn — then deleted with every render of them"],
   ["Cookies", "One session cookie (consent, judge code) and one for admins. No analytics, no ads, no third-party trackers.", "30 days"],
 ];
 

@@ -66,7 +66,7 @@ export default function Landing() {
             AI try-on can lie. <span className="text-gold">Kasauti</span> finds out before your shoppers do.
           </h1>
           <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-[var(--muted)]">
-            Try-on readiness and fairness certification for Indian occasion wear, built on Clothsy AI. Every piece is tested on a panel of real, consenting people before a single shopper sees it.
+            Try-on readiness and fairness certification for Indian occasion wear, built on Clothsy AI. Every piece is tested on a panel of people with different skin tones and builds before a single shopper sees it.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href="/judge" variant="primary" size="lg">Watch a recorded assay</ButtonLink>
@@ -83,7 +83,7 @@ export default function Landing() {
           <h2 id="how-h" className="font-display text-4xl font-medium tracking-tight">How it works</h2>
           <ol className="mt-10 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
             {[
-              ["Assay", "Two product titles race on a reference body; the winner is tried on everyone on the panel — different skin tones, different builds, all consenting adults."],
+              ["Assay", "Two product titles race on a reference body; the winner is tried on everyone on the panel — different skin tones, different builds, adults only."],
               ["Check", "Each try-on is rubbed against seven tests: colour, length and details of the garment; and skin tone, body shape, identity and cultural markers of the person."],
               ["Certify", "A piece earns the KHARA seal only if it's faithful on most bodies and fails nobody on skin, shape or culture. Only certified pieces get a try-on button."],
             ].map(([t, d], i) => (

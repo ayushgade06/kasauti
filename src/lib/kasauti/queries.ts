@@ -8,13 +8,13 @@ export type PanelRow = typeof schema.panelMembers.$inferSelect;
 export const productView = (p: ProductRow) => ({
   id: p.id, slug: p.slug, name: p.name, brandTitle: p.brandTitle, imageUrl: p.imageUrl, imageW: p.imageW, imageH: p.imageH,
   occasionTags: p.occasionTags, priceInr: p.priceInr, status: p.status, readiness: p.readiness, storeEnabled: p.storeEnabled,
-  card: p.card, cardConfirmed: p.cardConfirmed, hasPalette: !!p.palette, tunedTitle: p.tunedTitle, createdAt: p.createdAt.toISOString(),
+  sourceUrl: p.sourceUrl, card: p.card, cardConfirmed: p.cardConfirmed, hasPalette: !!p.palette, tunedTitle: p.tunedTitle, createdAt: p.createdAt.toISOString(),
 });
 export type ProductView = ReturnType<typeof productView>;
 
 /** Public panel view: alias, self-reported MST and self-described body only. No consent details. */
 export const panelView = (m: PanelRow) => ({
-  id: m.id, alias: m.alias, photoUrl: m.photoUrl, mst: m.mst, bodyDescriptor: m.bodyDescriptor,
+  id: m.id, alias: m.alias, photoUrl: m.photoUrl, mst: m.mst, mstSelfReported: m.mstSelfReported, sourceUrl: m.sourceUrl, bodyDescriptor: m.bodyDescriptor,
   isReference: m.isReference, isJudgeSample: m.isJudgeSample, active: m.active, hasBaseline: !!m.baseline,
 });
 export type PanelView = ReturnType<typeof panelView>;

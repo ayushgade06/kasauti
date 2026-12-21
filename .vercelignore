@@ -1,0 +1,9 @@
+.env*
+!.env.example
+.data
+seed
+spike
+.next
+node_modules
+test-results
+playwright-report

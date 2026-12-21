@@ -8,6 +8,13 @@
       "when": 1797859614107,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797863627427,
+      "tag": "0001_stock_sources",
+      "breakpoints": true
     }
   ]
 }

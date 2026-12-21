@@ -3,7 +3,7 @@ import { StreakGlyph } from "@/components/kasauti/streaks";
 import { STREAK_IDS, STREAK_LABELS, type Streaks } from "@/lib/kasauti/types";
 import { THRESHOLDS as T } from "@/lib/kasauti/thresholds";
 
-export const metadata = { title: "How it works", description: "The Kasauti method: title tuning, a consenting reference panel, seven checks and a fairness gate." };
+export const metadata = { title: "How it works", description: "The Kasauti method: title tuning, a diverse reference panel, seven checks and a fairness gate." };
 
 const EXPLAIN: Record<(typeof STREAK_IDS)[number], [string, string]> = {
   colour: ["Is it the same colour?", `Garment colours are clustered in CIELAB and compared with CIEDE2000, lightness down-weighted so studio light doesn't count as a new colour. Pass ≤ ${T.colour.pass}, warn ≤ ${T.colour.warn}.`],
@@ -37,7 +37,7 @@ export default function How() {
         <section className="mt-14">
           <h2 className="font-display text-3xl">2 · Test on the panel</h2>
           <p className="mt-3 leading-relaxed text-[var(--muted)]">
-            The winner is rendered on every active panel member: consenting adults who chose their own Monk Skin Tone and described their own build. Renders start as fast as Clothsy's limits allow (11 per minute, with headroom), and each tile shows real timings.
+            The winner is rendered on every active panel member: adults of different skin tones and builds. In production these are consenting volunteers who choose their own Monk Skin Tone; this hackathon demo uses licensed Pexels stock photos, with skin tone estimated by the team and marked *. Renders start as fast as Clothsy's limits allow (11 per minute, with headroom), and each tile shows real timings.
           </p>
         </section>
         <section className="mt-14">

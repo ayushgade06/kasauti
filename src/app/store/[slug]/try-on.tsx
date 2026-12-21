@@ -279,7 +279,7 @@ function SampleResult({ sample }: { sample: RecordedSample }) {
           {sample.verdict === "khara" && <SealStamp size={88} className="absolute bottom-2 right-2" date={sample.recordedAt ?? undefined} />}
         </div>
         <figcaption className="mt-2 text-[12px] text-[var(--muted)]">
-          {sample.alias}, a consenting panel member · AI-generated try-on, recorded{sample.recordedAt ? ` ${new Date(sample.recordedAt).toLocaleDateString("en-IN")}` : ""}{sample.renderMs ? ` · dressed in ${(sample.renderMs / 1000).toFixed(1)} s` : ""}
+          {sample.alias}, a reference panel member · AI-generated try-on, recorded{sample.recordedAt ? ` ${new Date(sample.recordedAt).toLocaleDateString("en-IN")}` : ""}{sample.renderMs ? ` · dressed in ${(sample.renderMs / 1000).toFixed(1)} s` : ""}
         </figcaption>
       </figure>
       <VerdictBadge verdict={sample.verdict} />

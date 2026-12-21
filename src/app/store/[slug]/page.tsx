@@ -21,6 +21,7 @@ async function Product({ params }: { params: PageProps<"/store/[slug]">["params"
       <div className="aspect-[3/4] overflow-hidden bg-[var(--surface-2)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.imageUrl} alt={p.name} className="h-full w-full object-cover" />
+        {p.sourceUrl && <a href={p.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 block text-[11px] text-[var(--muted)] underline underline-offset-2">Photo: licensed from Pexels</a>}
       </div>
       <div className="md:pt-6">
         <h1 className="font-display text-4xl font-medium leading-tight tracking-tight">{p.name}</h1>

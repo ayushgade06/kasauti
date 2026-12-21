@@ -54,7 +54,7 @@ export default function Store({ searchParams }: PageProps<"/store">) {
     <div className="mx-auto max-w-6xl px-5 pt-14">
       <h1 className="max-w-2xl font-display text-5xl font-medium leading-[1.05] tracking-tight">Dressed for the five days of a wedding.</h1>
       <p className="mt-4 max-w-xl text-[var(--muted)]">
-        Every try-on here has been tested first, on a panel of real, consenting people of different skin tones and builds. If the AI can't show a piece faithfully, we don't let it try.
+        Every try-on here has been tested first, on a reference panel of people with different skin tones and builds. If the AI can't show a piece faithfully, we don't let it try.
       </p>
       <Suspense fallback={<div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4">{Array.from({ length: 4 }, (_, i) => <div key={i} className="skeleton aspect-[3/4]" />)}</div>}>
         <Grid searchParams={searchParams} />

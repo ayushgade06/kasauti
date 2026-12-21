@@ -23,7 +23,7 @@ export type VerifyOutcome =
   | { ok: true; verification: Verification; model: string; ms: number; inputTokens: number; outputTokens: number }
   | { ok: false; note: string; ms: number; model?: string };
 
-/** Crop to the person (+5 % margin) and downscale to ≤ 768 px. VLM input only: stored results are never touched. */
+/** Crop to the person (+5 % margin) and downscale to ≤ 640 px (cost: ~550 tokens per image). VLM input only: stored results are never touched. */
 async function prep(bytes: Uint8Array, box?: Box | null) {
   let img = sharp(bytes).rotate();
   if (box) {
@@ -34,7 +34,7 @@ async function prep(bytes: Uint8Array, box?: Box | null) {
     const width = Math.min(W - left, Math.ceil((box.w + 2 * m) * W)), height = Math.min(H - top, Math.ceil((box.h + 2 * m) * H));
     if (width > 32 && height > 32) img = img.extract({ left, top, width, height });
   }
-  const out = await img.resize({ width: 768, height: 768, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 82 }).toBuffer();
+  const out = await img.resize({ width: 640, height: 640, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 82 }).toBuffer();
   return out.toString("base64");
 }
 

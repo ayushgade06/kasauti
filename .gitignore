@@ -47,3 +47,6 @@ next-env.d.ts
 /spike/results/
 /test-results/
 /playwright-report/
+
+.vercel
+.env*

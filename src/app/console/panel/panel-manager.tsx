@@ -13,11 +13,11 @@ import type { PanelView } from "@/lib/kasauti/queries";
 /** Monk Skin Tone scale swatches (Google, CC-BY 4.0), shown so members can self-report. */
 export const MST = ["#f6ede4", "#f3e7db", "#f7ead0", "#eadaba", "#d7bd96", "#a07e56", "#825c43", "#604134", "#3a312a", "#292420"];
 
-export function MstChip({ mst }: { mst: number }) {
+export function MstChip({ mst, selfReported = true }: { mst: number; selfReported?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--muted)]" title="Monk Skin Tone, self-reported by the panel member">
+    <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--muted)]" title={selfReported ? "Monk Skin Tone, self-reported by the panel member" : "Monk Skin Tone, estimated by the Kasauti team (licensed stock photo, not self-reported)"}>
       <span className="h-3 w-3 rounded-full ring-1 ring-[var(--rule)]" style={{ background: MST[mst - 1] }} aria-hidden />
-      MST {mst}
+      MST {mst}{!selfReported && "*"}
     </span>
   );
 }
@@ -59,9 +59,10 @@ export function PanelManager({ panel, isAdmin }: { panel: PanelView[]; isAdmin: 
             </div>
             <div className="mt-2 flex items-baseline justify-between">
               <span className="font-medium">{m.alias}</span>
-              <MstChip mst={m.mst} />
+              <MstChip mst={m.mst} selfReported={m.mstSelfReported} />
             </div>
             <p className="text-[12px] text-[var(--muted)]">{m.bodyDescriptor}</p>
+            {m.sourceUrl && <a href={m.sourceUrl} target="_blank" rel="noreferrer" className="text-[11px] text-[var(--muted)] underline underline-offset-2 hover:text-[var(--fg)]">Licensed stock photo · source</a>}
             <p className="mt-1 text-[11px]">
               {m.hasBaseline ? <span className="text-[var(--st-pass)]">Baseline measured</span> : <span className="text-[var(--st-warn)]">No baseline yet</span>}
             </p>

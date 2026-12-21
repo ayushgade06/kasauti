@@ -34,6 +34,7 @@ export const products = pgTable("products", {
   imageUrl: text("image_url").notNull(),
   imageW: integer("image_w").notNull(),
   imageH: integer("image_h").notNull(),
+  sourceUrl: text("source_url"),
   card: jsonb("card").$type<GarmentCard>(),
   cardConfirmed: boolean("card_confirmed").notNull().default(false),
   palette: jsonb("palette").$type<Palette>(),
@@ -51,6 +52,10 @@ export const panelMembers = pgTable("panel_members", {
   alias: text("alias").notNull(),
   photoUrl: text("photo_url").notNull(),
   mst: smallint("mst").notNull(),
+  /** false when the photo is a licensed stock image and MST was estimated by the team, not chosen by the person. */
+  mstSelfReported: boolean("mst_self_reported").notNull().default(true),
+  /** Where a licensed stock photo came from (photographer page + licence). Null for volunteers. */
+  sourceUrl: text("source_url"),
   bodyDescriptor: text("body_descriptor").notNull(),
   consentRef: text("consent_ref").notNull(),
   consentSignedAt: date("consent_signed_at").notNull(),

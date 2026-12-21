@@ -26,7 +26,7 @@ export default async function Ledger() {
               {active.map((m) => (
                 <th key={m.id} scope="col" className="px-3 py-3 align-bottom font-medium">
                   <span className="block">{m.alias}</span>
-                  <MstChip mst={m.mst} />
+                  <MstChip mst={m.mst} selfReported={m.mstSelfReported} />
                 </th>
               ))}
               <th scope="col" className="px-3 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]">Outcome</th>

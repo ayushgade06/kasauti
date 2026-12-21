@@ -5,7 +5,7 @@
 Kasauti is try-on readiness and fairness certification for Indian occasion wear, built on the [Clothsy AI](https://clothsyai.fabricvton.com) try-on API. Before a product gets a try-on button, Kasauti does three things:
 
 1. It tunes the product title the engine reads.
-2. It renders the product on a panel of real, consenting people with different skin tones and builds.
+2. It renders the product on a reference panel of people with different skin tones and builds.
 3. It checks every result seven ways.
 
 Only products that pass, with **no** skin-lightening, body-reshaping or cultural-erasure failure on anyone, earn the **KHARA** seal and go live in the demo store, *Khara*.
@@ -105,7 +105,7 @@ Mock modes cannot be enabled in production: `src/lib/env.ts` refuses to start.
 - Shopper photo bytes are never stored. Only Clothsy's 24-hour upload id and a few on-device numbers are kept.
 - Results are deleted after 7 days.
 - "Delete my data" removes everything immediately.
-- The panel is made of consenting adults. Monk Skin Tone is self-reported.
+- The panel is designed for consenting adult volunteers with self-reported Monk Skin Tone. **The hackathon demo panel uses licensed Pexels stock photos instead**: each is credited, and its skin tone was estimated by the team and is marked * in the UI.
 - No face embeddings, and no inference of age, ethnicity or religion.
 
 Details: `/privacy`.
