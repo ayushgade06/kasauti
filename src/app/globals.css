@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Kasauti — "The Assayer's Ledger": black touchstone, gold streaks, ivory ledger paper. */
+@theme {
+  --color-stone: #141312;
+  --color-stone-2: #1e1c1a;
+  --color-stone-3: #2a2724;
+  --color-paper: #f7f2e8;
+  --color-paper-2: #efe7d6;
+  --color-ink: #1b1a18;
+  --color-gold: #d4af37;
+  --color-gold-deep: #7d6010; /* gold text on paper, 5.4:1 */
+  --color-amber: #d98e04;
+  --color-terracotta: #b4432f;
+  --color-slate: #7a7f87;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-deva: var(--font-tiro), var(--font-fraunces), serif;
+
+  --radius-xs: 2px;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Each surface sets its own semantic colours; components only use these. */
+.theme-stone {
+  --bg: var(--color-stone);
+  --surface: var(--color-stone-2);
+  --surface-2: var(--color-stone-3);
+  --fg: #f3ede0;
+  --muted: #b3ab9c; /* 8.5:1 on stone */
+  --rule: rgb(243 237 224 / 0.12);
+  --accent: var(--color-gold);
+  --st-pass: #d4af37;
+  --st-warn: #e9a23b;
+  --st-fail: #e07a62;
+  --st-unknown: #9aa0a8;
+  --focus: var(--color-gold);
+  background: var(--bg);
+  color: var(--fg);
+  color-scheme: dark;
+}
+.theme-paper {
+  --bg: var(--color-paper);
+  --surface: #fbf8f1;
+  --surface-2: var(--color-paper-2);
+  --fg: var(--color-ink);
+  --muted: #5b5750; /* 6.6:1 on paper */
+  --rule: rgb(27 26 24 / 0.12);
+  --accent: var(--color-gold-deep);
+  --st-pass: #7d6010;
+  --st-warn: #9a5b00;
+  --st-fail: #a43c29;
+  --st-unknown: #5f646b;
+  --focus: var(--color-ink);
+  background: var(--bg);
+  color: var(--fg);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+  body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility hairline { border-color: var(--rule); }
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility ledger-rule { background-image: linear-gradient(var(--rule), var(--rule)); background-size: 100% 1px; background-repeat: no-repeat; background-position: bottom; }
+
+/* Touchstone grain: a very quiet noise texture for stone surfaces. */
+.stone-grain {
+  background-image:
+    radial-gradient(1200px 400px at 20% -10%, rgb(212 175 55 / 0.07), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+@keyframes streak-draw { from { stroke-dashoffset: var(--len, 40); } to { stroke-dashoffset: 0; } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
