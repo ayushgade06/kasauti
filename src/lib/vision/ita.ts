@@ -4,6 +4,13 @@ export function ita(lab: Lab): number {
   return (Math.atan2(lab.L - 50, lab.b) * 180) / Math.PI;
 }
 
+/** ITA of the lit skin: 75th percentile of per-pixel ITA. Shadows are lighting, not skin tone; under hard side light
+ *  the median swung 13° between two renders of the same face while p75 moved under 3°. */
+export function litIta(samples: Lab[]): number {
+  const v = samples.map(ita).filter(Number.isFinite).sort((p, q) => p - q);
+  return v[Math.floor(v.length * 0.75)];
+}
+
 function median(v: number[]): number {
   const s = [...v].sort((p, q) => p - q), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;

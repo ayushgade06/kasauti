@@ -16,7 +16,8 @@ export const GATE_LIMITS = {
   minVisibility: 0.5,
   minBBoxHeight: 0.6,
   shoulderHipMin: 0.7,
-  shoulderHipMax: 1.6,
+  // MediaPipe hip landmarks sit at the joint centres, so a frontal adult measures ~1.6–2.0 (stock panel: 1.63–1.95).
+  shoulderHipMax: 2.3,
   minSharpness: 60,
   minL: 25,
   maxL: 85,

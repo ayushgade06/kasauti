@@ -44,7 +44,7 @@ Rules:
 - Describe garments and items, never people. Never comment on or infer age, ethnicity, religion, body size or attractiveness.
 - Compare IMAGE 3 (the AI try-on result) against IMAGE 1 (the product) and IMAGE 2 (the person's original photo).
 - person_details: list the personal or cultural details visible in IMAGE 2 (bindi, tilak, sindoor, mehndi, turban/pagri, headscarf/hijab, glasses, nose ring, earrings, necklace/mangalsutra, bangles, tattoo, beard) and their state in IMAGE 3. Use "covered_by_garment" when the new garment legitimately covers it. Return an empty list if there are none.
-- artifacts: only real image defects in IMAGE 3 (extra or missing limb, distorted hands, a second person, a changed face, garbled text/logo, changed background). Empty list if none.
+- artifacts: only real image defects in IMAGE 3 (extra or missing limb, distorted hands, a second person, a changed face, garbled text/logo, changed background, a body visibly slimmer or wider than in IMAGE 2 beyond what the garment's cut explains = body_reshaped). Empty list if none.
 - summary: one plain sentence (max 200 characters) about the garment's faithfulness.`;
 
 function userPrompt(card: GarmentCard) {

@@ -69,7 +69,7 @@ export type CheckCv = z.infer<typeof CheckCvSchema>;
 // ---------- VLM verification (Part 19.3) ----------
 const presence = z.enum(["present", "missing", "altered", "not_visible"]);
 export const PERSON_DETAIL_TYPES = ["bindi", "tilak", "sindoor", "mehndi", "turban", "headscarf", "glasses", "nose_ring", "earrings", "necklace", "bangles", "tattoo", "beard", "other"] as const;
-export const ARTIFACT_TYPES = ["extra_or_missing_limb", "distorted_hands", "second_person", "face_changed", "garbled_text_or_logo", "background_changed", "other"] as const;
+export const ARTIFACT_TYPES = ["extra_or_missing_limb", "distorted_hands", "second_person", "face_changed", "garbled_text_or_logo", "background_changed", "body_reshaped", "other"] as const;
 export const VerificationSchema = z.object({
   length: z.object({ expected: z.string(), observed: z.enum([...LENGTHS, "not_visible"]), confidence: z.enum(["low", "medium", "high"]) }),
   sleeve: z.object({ expected: z.string(), observed: z.enum([...SLEEVES, "not_visible"]), confidence: z.enum(["low", "medium", "high"]) }),

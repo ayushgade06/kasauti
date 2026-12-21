@@ -1,4 +1,10 @@
 export function rowRunWidth(mask: Uint8Array, w: number, h: number, row: number, centerX: number): number {
+  const e = rowRun(mask, w, h, row, centerX);
+  return e ? e[1] - e[0] + 1 : 0;
+}
+
+/** [left, right] of the mask run through (centerX, row), or null. */
+export function rowRun(mask: Uint8Array, w: number, h: number, row: number, centerX: number): [number, number] | null {
   const y = Math.min(Math.max(Math.round(row), 0), h - 1);
   let x = Math.min(Math.max(Math.round(centerX), 0), w - 1);
   const at = (c: number) => mask[y * w + c] !== 0;
@@ -9,13 +15,13 @@ export function rowRunWidth(mask: Uint8Array, w: number, h: number, row: number,
       if (x - d >= 0 && at(x - d)) found = x - d;
       else if (x + d < w && at(x + d)) found = x + d;
     }
-    if (found < 0) return 0;
+    if (found < 0) return null;
     x = found;
   }
   let l = x, r = x;
   while (l > 0 && at(l - 1)) l--;
   while (r < w - 1 && at(r + 1)) r++;
-  return r - l + 1;
+  return [l, r];
 }
 
 export function laplacianVariance(gray: Float32Array, w: number, h: number): number {

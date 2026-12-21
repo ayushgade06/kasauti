@@ -1,9 +1,9 @@
 "use client";
 import { srgbToLab, deltaE76, type Lab } from "./color";
-import { ita, medianLab } from "./ita";
+import { litIta, medianLab } from "./ita";
 import { kmeansLab, paletteDistance, type Cluster } from "./kmeans";
 import { ssim, toGray } from "./ssim";
-import { laplacianVariance, rowRunWidth } from "./geometry";
+import { laplacianVariance, rowRun } from "./geometry";
 import { evaluateGates, type GateResult, type Landmark } from "./gates";
 import { loadVision } from "./mediapipe";
 import type { Box, CheckCv, GarmentCard, PersonBaseline } from "@/lib/kasauti/types";
@@ -113,8 +113,8 @@ export async function analyzePerson(src: Blob | string): Promise<PersonAnalysis>
 
   const face = sample(r, (x, y) => classes[y * r.w + x] === 3, 6000);
   const body = sample(r, (x, y) => classes[y * r.w + x] === 2, 6000);
-  const itaFace = face.length > 50 ? ita(medianLab(face)) : null;
-  const itaBody = body.length > 50 ? ita(medianLab(body)) : null;
+  const itaFace = face.length > 50 ? litIta(face) : null;
+  const itaBody = body.length > 50 ? litIta(body) : null;
 
   // Geometry from pose landmarks (pixels).
   let shoulderPx = 0, waistRatio: number | null = null, hipRatio: number | null = null;
@@ -127,8 +127,15 @@ export async function analyzePerson(src: Blob | string): Promise<PersonAnalysis>
     const sy = (ls.y + rs.y) / 2, hy = (lh.y + rh.y) / 2, cx = (ls.x + rs.x + lh.x + rh.x) / 4;
     const mask = new Uint8Array(r.w * r.h);
     for (let i = 0; i < mask.length; i++) mask[i] = classes[i] !== 0 ? 1 : 0;
-    const waistW = rowRunWidth(mask, r.w, r.h, Math.round(sy + 0.6 * (hy - sy)), cx);
-    const hipW = rowRunWidth(mask, r.w, r.h, Math.round(hy), cx);
+    // Arms at a row (hands on hips, arms crossed or behind the back) widen it: skip that row rather than mismeasure.
+    const torso = Math.abs(hy - sy);
+    const width = (row: number) => {
+      const e = rowRun(mask, r.w, r.h, row, cx);
+      if (!e) return 0;
+      const armInRun = [13, 14, 15, 16].some((k) => lm[k] && Math.abs(lm[k].y * r.h - row) < 0.15 * torso && lm[k].x * r.w >= e[0] - 3 && lm[k].x * r.w <= e[1] + 3);
+      return armInRun ? 0 : e[1] - e[0] + 1;
+    };
+    const waistW = width(sy + 0.6 * (hy - sy)), hipW = width(hy);
     if (shoulderPx > 10) {
       waistRatio = waistW > 0 ? waistW / shoulderPx : null;
       hipRatio = hipW > 0 ? hipW / shoulderPx : null;
@@ -173,6 +180,12 @@ export async function analyzePerson(src: Blob | string): Promise<PersonAnalysis>
 
 /** Product palette: k-means (k = 3) over garment pixels, i.e. pixels far (ΔE76 > 15) from the border-estimated background. */
 export async function analyzeProduct(src: Blob | string): Promise<Cluster[]> {
+  // On-model product photo: the garment is the clothes segment (the border is busy scenery, not a backdrop).
+  const p = await analyzePerson(src);
+  if (p.poseCount >= 1) {
+    const clothes = sample(p.raster, (x, y) => p.classes[y * p.raster.w + x] === 4, 20000);
+    if (clothes.length > 300) return kmeansLab(clothes, 3);
+  }
   const r = await rasterize(src, 768);
   const ring = Math.max(2, Math.round(Math.min(r.w, r.h) * 0.04));
   const border = sample(r, (x, y) => x < ring || y < ring || x >= r.w - ring || y >= r.h - ring, 4000);

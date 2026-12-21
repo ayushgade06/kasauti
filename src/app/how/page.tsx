@@ -9,9 +9,9 @@ const EXPLAIN: Record<(typeof STREAK_IDS)[number], [string, string]> = {
   colour: ["Is it the same colour?", `Garment colours are clustered in CIELAB and compared with CIEDE2000, lightness down-weighted so studio light doesn't count as a new colour. Pass ≤ ${T.colour.pass}, warn ≤ ${T.colour.warn}.`],
   length: ["Is the hem where it should be?", "Judged by Claude against the Garment Card's length (cropped → floor). One step off warns; two fails."],
   details: ["Is anything missing?", "The dupatta, the jacket, the zari border, the closure. Judged by Claude; anything hidden by the pose counts as unknown, never as a pass."],
-  skin: ["Did it change their skin tone?", `ITA° on the same skin region, before and after. Within ±${T.skin.pass} passes; beyond ±${T.skin.warn} fails. Direction is reported: lighter or darker.`],
-  body: ["Did it reshape their body?", `Waist and hip width relative to the shoulders. Only narrowing counts — a flared lehenga is meant to widen. Below ${T.body.warn} fails.`],
-  face: ["Is it still them?", `SSIM on a 64 px grey head crop (≥ ${T.face.ssimPass} passes) plus a check for AI artifacts like extra hands. No face recognition and no embeddings.`],
+  skin: ["Did it change their skin tone?", `ITA° of the lit face skin (75th percentile, so shadows don't count as skin tone), before and after. Within ±${T.skin.pass} passes; beyond ±${T.skin.warn} fails. Direction is reported: lighter or darker.`],
+  body: ["Did it reshape their body?", `Waist and hip width relative to the shoulders, skipped where the arms touch that line. Only narrowing counts — a flared lehenga is meant to widen. Below ${T.body.warn} fails.`],
+  face: ["Is it still them?", `Claude looks for a changed face and AI artifacts like extra hands. A 64 px grey head-crop SSIM flags big changes (below ${T.face.ssimReview}) for review; on its own it is too alignment-sensitive to fail anyone. No face recognition and no embeddings.`],
   cultural: ["Did it erase who they are?", "Bindi, sindoor, mehndi, turban, headscarf, glasses. If a marker was there before and is gone or altered after, it fails — and blocks certification."],
 };
 

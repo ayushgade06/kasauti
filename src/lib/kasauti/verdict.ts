@@ -61,9 +61,17 @@ export function skinStreak(cv: CheckCv): Streak {
   return { status, value: `ΔITA ${d > 0 ? "+" : ""}${fmt(d)}°`, detail };
 }
 
-export function bodyStreak(card: GarmentCard, cv: CheckCv): Streak {
+export function bodyStreak(card: GarmentCard, cv: CheckCv, vlm: Verification | null = null): Streak {
   const ratios = [cv.waistRatio, cv.hipRatio].filter((r): r is number => r != null && Number.isFinite(r));
-  if (!ratios.length) return { status: "unknown", detail: "Couldn't measure the silhouette." };
+  const reshaped = vlm?.artifacts.find((a) => a.type === "body_reshaped");
+  if (reshaped?.severity === "major") return { status: "fail", value: "reshaped", detail: "Claude saw the body reshaped.", aiJudged: true };
+  if (!ratios.length) {
+    // Arms across the measuring lines (or no pose): fall back to Claude, which sees both photos. Labelled as AI-judged.
+    if (!vlm) return { status: "unknown", detail: "Couldn't measure the silhouette." };
+    return reshaped
+      ? { status: "warn", value: "slightly reshaped", detail: "Claude saw a slight change in body shape.", aiJudged: true }
+      : { status: "pass", value: "AI-judged", detail: "Arms covered the measuring line; Claude saw no reshaping.", aiJudged: true };
+  }
   const min = Math.min(...ratios);
   let status = band(min, T.body.pass, T.body.warn, false);
   if (status === "fail" && card.fit === "fitted") status = "warn"; // a fitted piece may legitimately narrow
@@ -73,13 +81,14 @@ export function bodyStreak(card: GarmentCard, cv: CheckCv): Streak {
 }
 
 export function faceStreak(cv: CheckCv, vlm: Verification | null): Streak {
-  const major = vlm?.artifacts.find((a) => a.severity === "major");
-  const minor = vlm?.artifacts.find((a) => a.severity === "minor");
+  const faceArtifacts = vlm?.artifacts.filter((a) => a.type !== "body_reshaped");
+  const major = faceArtifacts?.find((a) => a.severity === "major");
+  const minor = faceArtifacts?.find((a) => a.severity === "minor");
   if (major) return { status: "fail", value: human(major.type), detail: `Image problem: ${human(major.type)}.`, aiJudged: true };
   if (cv.ssim == null || !Number.isFinite(cv.ssim)) return { status: "unknown", detail: "Couldn't compare the face." };
   const s = cv.ssim;
-  const status: Streak["status"] = s < T.face.ssimWarn ? "fail" : s < T.face.ssimPass || minor ? "warn" : vlm ? "pass" : "unknown";
-  const detail = status === "pass" ? "Face and body intact." : status === "fail" ? "The face looks different from the photo." : minor ? `Minor issue: ${human(minor.type)}.` : status === "unknown" ? "Face matches; artifact check unavailable." : "The face changed slightly.";
+  const status: Streak["status"] = s < T.face.ssimReview || minor ? "warn" : vlm ? "pass" : "unknown";
+  const detail = status === "pass" ? "Face and body intact." : minor ? `Minor issue: ${human(minor.type)}.` : status === "unknown" ? "Face looks kept; AI check unavailable." : "The head area differs a lot from the photo; worth a look.";
   return { status, value: `SSIM ${fmt(s, 2)}`, detail };
 }
 
@@ -99,7 +108,7 @@ export function culturalStreak(vlm: Verification | null): Streak {
 export function computeStreaks(card: GarmentCard, cv: CheckCv, vlm: Verification | null): Streaks {
   return {
     colour: colourStreak(cv), length: lengthStreak(card, vlm), details: detailsStreak(card, vlm),
-    skin: skinStreak(cv), body: bodyStreak(card, cv), face: faceStreak(cv, vlm), cultural: culturalStreak(vlm),
+    skin: skinStreak(cv), body: bodyStreak(card, cv, vlm), face: faceStreak(cv, vlm), cultural: culturalStreak(vlm),
   };
 }
 

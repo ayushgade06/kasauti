@@ -26,7 +26,7 @@ function Gates({ gates }: { gates: GateResult[] }) {
   return (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-[12px]">
       {gates.map((g) => (
-        <li key={g.id} className={g.pass ? "text-[var(--st-pass)]" : "text-[var(--st-fail)]"} title={g.pass ? undefined : g.fix}>
+        <li key={g.id} data-value={g.value?.toFixed(2)} className={g.pass ? "text-[var(--st-pass)]" : "text-[var(--st-fail)]"} title={g.pass ? undefined : g.fix}>
           {g.pass ? <Check className="mr-1 inline h-3 w-3" aria-hidden /> : <X className="mr-1 inline h-3 w-3" aria-hidden />}
           {g.label}{!g.pass && <span className="block pl-4 text-[var(--muted)]">{g.fix}</span>}
         </li>

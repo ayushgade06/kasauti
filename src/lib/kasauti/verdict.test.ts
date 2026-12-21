@@ -50,11 +50,20 @@ describe("streak thresholds", () => {
   });
   it("face: SSIM bands and artifacts", () => {
     expect(faceStreak(cv, vlm).status).toBe("pass");
-    expect(faceStreak({ ...cv, ssim: 0.7 }, vlm).status).toBe("warn");
-    expect(faceStreak({ ...cv, ssim: 0.5 }, vlm).status).toBe("fail");
+    expect(faceStreak({ ...cv, ssim: 0.45 }, vlm).status).toBe("pass"); // faithful live renders score 0.40–0.79
+    expect(faceStreak({ ...cv, ssim: 0.2 }, vlm).status).toBe("warn");
+    expect(faceStreak(cv, { ...vlm, artifacts: [{ type: "face_changed", severity: "major" }] }).status).toBe("fail");
     expect(faceStreak(cv, { ...vlm, artifacts: [{ type: "second_person", severity: "major" }] }).status).toBe("fail");
     expect(faceStreak(cv, { ...vlm, artifacts: [{ type: "distorted_hands", severity: "minor" }] }).status).toBe("warn");
     expect(faceStreak(cv, null).status).toBe("unknown");
+    expect(faceStreak(cv, { ...vlm, artifacts: [{ type: "body_reshaped", severity: "major" }] }).status).toBe("pass");
+  });
+  it("body falls back to Claude when arms block the measuring lines", () => {
+    const blind = { ...cv, waistRatio: null, hipRatio: null };
+    expect(bodyStreak(card, blind).status).toBe("unknown");
+    expect(bodyStreak(card, blind, vlm)).toMatchObject({ status: "pass", aiJudged: true });
+    expect(bodyStreak(card, blind, { ...vlm, artifacts: [{ type: "body_reshaped", severity: "minor" }] }).status).toBe("warn");
+    expect(bodyStreak(card, cv, { ...vlm, artifacts: [{ type: "body_reshaped", severity: "major" }] }).status).toBe("fail");
   });
   it("cultural: erased/altered fail, not visible warns, covered is fine", () => {
     const pd = (in_result: Verification["person_details"][number]["in_result"]) => ({ ...vlm, person_details: [{ type: "bindi" as const, location: "forehead", in_result }] });
