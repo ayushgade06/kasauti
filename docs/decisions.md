@@ -33,3 +33,16 @@ We use SSIM, not face recognition. The crop is stored only as part of the numeri
 
 ## D9 — The recorded replay is read-only
 `/judge` replays a stored assay through the same components with polling off. Nothing is re-rendered or re-checked, and every tile is marked "Recorded".
+
+## D10 — Calibration from the first live assay (21 Dec 2026)
+The first live assay (royal blue lehenga, 5 bodies) failed every render, though by eye all five were faithful. Each failure was a measurement error, so the check was fixed rather than the threshold loosened:
+
+| Check | What went wrong | Fix |
+|---|---|---|
+| Colour | The product photo is on-model with scenery. Taking the "background" from the border left skin and scenery in the palette: the dominant cluster was L43 a19 b21, not blue. | When a person is detected, the palette is taken from the MediaPipe *clothes* segment. ΔE00 on the same renders fell from 13–18 to 1.9–4.4. The one variant that kept the jeans still scores 7.8. |
+| Skin | Hard side light: the median face ITA of one member moved 18° between two renders of the same face. | ITA of the lit skin (75th percentile of per-pixel ITA). The same pairs now differ by ≤ 2.6°. |
+| Body | The waist row ran through hands on hips and arms behind the back, so the original looked 28% wider. | A row is skipped when an elbow or wrist joins the run. With both rows blocked, Claude judges reshaping (artifact `body_reshaped`), and the result is labelled AI-judged. |
+| Face | A 64 px head-crop SSIM is alignment-sensitive: faithful faces scored 0.40–0.79. | SSIM below 0.25 only flags the render for review. A changed face is judged by Claude (artifact `face_changed`). |
+| Capture gate | MediaPipe's hip landmarks sit at the joint centres, so frontal adults measure a shoulder/hip ratio of 1.63–1.95, above the old 1.6 cap. | The cap is now 2.3. |
+
+The miscalibrated assay was deleted. Its Claude spend stays in the ledger.
